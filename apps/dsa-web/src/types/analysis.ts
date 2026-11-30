@@ -10,7 +10,7 @@ import type { ResearchArtifact } from './researchArtifact';
 export type StockReportType = 'simple' | 'detailed' | 'full' | 'brief';
 export type ReportType = StockReportType | 'market_review';
 export type AnalysisPhase = 'auto' | 'premarket' | 'intraday' | 'postmarket';
-export type MarketReviewRegion = 'cn' | 'hk' | 'us' | 'jp' | 'kr' | 'tw';
+export type MarketReviewRegion = 'cn' | 'hk' | 'us' | 'jp' | 'kr' | 'tw' | 'au';
 
 export interface AnalysisRequest {
   stockCode?: string;
@@ -658,6 +658,31 @@ export interface StockBarItem {
 export interface StockBarResponse {
   total: number;
   items: StockBarItem[];
+}
+
+// ============ Daily History Types (issue #1661 首页历史区日期回看) ============
+
+export interface DailyHistoryItem {
+  id: number;
+  code: string;
+  name?: string;
+  reportType?: string;
+  sentimentScore?: number | null;
+  sentimentLabel?: string | null;
+  operationAdvice?: string | null;
+  action?: DecisionAction | null;
+  actionLabel?: string | null;
+  trendPrediction?: string | null;
+  isLatest: boolean;
+  analysisCount: number;
+  createdAt?: string;
+}
+
+export interface DailyHistoryListResponse {
+  total: number;
+  page: number;
+  limit: number;
+  items: DailyHistoryItem[];
 }
 
 // ============ Error Types ============

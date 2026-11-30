@@ -327,20 +327,12 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
                 "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/LLM_CONFIG_GUIDE.md",
             },
             {
+                "label": "LLM 服务商配置速查",
+                "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/llm-providers.md",
+            },
+            {
                 "label": "完整指南：AI 模型配置",
                 "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/full-guide.md#ai-模型配置",
-            },
-            {
-                "label": "LiteLLM Providers（官方）",
-                "href": "https://docs.litellm.ai/docs/providers",
-            },
-            {
-                "label": "LiteLLM OpenAI-compatible（官方）",
-                "href": "https://docs.litellm.ai/docs/providers/openai_compatible",
-            },
-            {
-                "label": "LiteLLM model_list（官方）",
-                "href": "https://docs.litellm.ai/docs/proxy/configs#the-model_list-key",
             },
         ],
         "warning_codes": ["provider_prefix_required"],
@@ -399,16 +391,12 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
                 "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/LLM_CONFIG_GUIDE.md",
             },
             {
+                "label": "LLM 服务商配置速查",
+                "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/llm-providers.md",
+            },
+            {
                 "label": "完整指南：AI 模型配置",
                 "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/full-guide.md#ai-模型配置",
-            },
-            {
-                "label": "LiteLLM Providers（官方）",
-                "href": "https://docs.litellm.ai/docs/providers",
-            },
-            {
-                "label": "LiteLLM config（官方）",
-                "href": "https://docs.litellm.ai/docs/proxy/configs",
             },
         ],
         "warning_codes": ["fallback_models_must_be_available"],
@@ -435,12 +423,12 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
         ],
         "docs": [
             {
-                "label": "LLM 配置指南：YAML 模式",
-                "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/LLM_CONFIG_GUIDE.md#方式三litellm-原生-yaml-配置适合专家或复杂路由",
+                "label": "LLM 配置指南",
+                "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/LLM_CONFIG_GUIDE.md",
             },
             {
-                "label": "LiteLLM proxy config（官方）",
-                "href": "https://docs.litellm.ai/docs/proxy/configs",
+                "label": "原生传输与路由说明",
+                "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/llm-native-transport.md",
             },
         ],
         "warning_codes": ["yaml_config_overrides_channel_editor"],
@@ -467,16 +455,16 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
         ],
         "docs": [
             {
-                "label": "LLM 配置指南：渠道模式",
-                "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/LLM_CONFIG_GUIDE.md#方式二渠道channels模式配置适合进阶多模型",
+                "label": "LLM 配置指南",
+                "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/LLM_CONFIG_GUIDE.md",
             },
             {
                 "label": "LLM 服务商配置速查",
                 "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/llm-providers.md",
             },
             {
-                "label": "LiteLLM OpenAI-compatible（官方）",
-                "href": "https://docs.litellm.ai/docs/providers/openai_compatible",
+                "label": "原生传输与路由说明",
+                "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/llm-native-transport.md",
             },
         ],
         "warning_codes": ["channels_override_legacy_keys"],
@@ -1069,18 +1057,6 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
             "SCREENING_ENABLED=true",
         ],
         "docs": [
-            {
-                "label": "LiteLLM Providers（官方）",
-                "href": "https://docs.litellm.ai/docs/providers",
-            },
-            {
-                "label": "LiteLLM OpenAI-compatible（官方）",
-                "href": "https://docs.litellm.ai/docs/providers/openai_compatible",
-            },
-            {
-                "label": "OpenAI 请求与鉴权（官方）",
-                "href": "https://platform.openai.com/docs/api-reference/authentication",
-            },
             {
                 "label": "选股说明",
                 "href": "https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/docs/screening-engine.md",
@@ -3310,7 +3286,10 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
     },
     "DSA_RUNTIME_SCHEDULER_TIMEOUT_SECONDS": {
         "title": "Runtime Scheduler Timeout",
-        "description": "Hard timeout in seconds for each Web/API scheduled analysis.",
+        "description": (
+            "Hard timeout in seconds for each Web/API scheduled analysis; the "
+            "isolated analysis process is terminated on timeout, minimum 60 seconds."
+        ),
         "category": "system",
         "data_type": "integer",
         "ui_control": "number",
@@ -3321,7 +3300,7 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
         "options": [],
         "validation": {"min": 60},
         "display_order": 12,
-        "help_key": "settings.system.schedule",
+        "help_key": "settings.system.DSA_RUNTIME_SCHEDULER_TIMEOUT_SECONDS",
         "examples": [
             "DSA_RUNTIME_SCHEDULER_TIMEOUT_SECONDS=2700",
         ],
@@ -3336,8 +3315,9 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
     "DSA_TIMEOUT_PARTIAL_NOTIFY": {
         "title": "Timeout Partial Notification",
         "description": (
-            "After a Web/API runtime scheduler hard timeout, send a partial "
-            "notification for analyses already saved to history."
+            "After a Web/API scheduled analysis hard timeout, attempt a partial "
+            "notification only when saved results exist and "
+            "DSA_TIMEOUT_PARTIAL_NOTIFY allows pushing."
         ),
         "category": "system",
         "data_type": "boolean",
@@ -3349,7 +3329,7 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
         "options": [],
         "validation": {},
         "display_order": 13,
-        "help_key": "settings.system.schedule",
+        "help_key": "settings.system.DSA_TIMEOUT_PARTIAL_NOTIFY",
         "examples": [
             "DSA_TIMEOUT_PARTIAL_NOTIFY=true",
             "DSA_TIMEOUT_PARTIAL_NOTIFY=false",
@@ -3779,7 +3759,7 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
     },
     "MARKET_REVIEW_REGION": {
         "title": "Market Review Region",
-        "description": "Market region for review: cn (A-shares), hk (Hong Kong), us (US stocks), jp (Japan), kr (Korea), tw (Taiwan), or both (all markets).",
+        "description": "Market region for review: cn (A-shares), hk (Hong Kong), us (US stocks), jp (Japan), kr (Korea), tw (Taiwan), au (Australia), or both (all seven markets).",
         "category": "system",
         "data_type": "string",
         "ui_control": "text",
@@ -3787,8 +3767,8 @@ _FIELD_DEFINITIONS: Dict[str, Dict[str, Any]] = {
         "is_required": False,
         "is_editable": True,
         "default_value": "cn",
-        "options": ["cn", "hk", "us", "jp", "kr", "tw", "both"],
-        "validation": {"allowed_values": ["cn", "hk", "us", "jp", "kr", "tw", "both"], "delimiter": ","},
+        "options": ["cn", "hk", "us", "jp", "kr", "tw", "au", "both"],
+        "validation": {"allowed_values": ["cn", "hk", "us", "jp", "kr", "tw", "au", "both"], "delimiter": ","},
         "display_order": 48,
         "help_key": "settings.system.market_review",
         "examples": [
